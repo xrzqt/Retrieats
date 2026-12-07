@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RetriEats Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=SUSE:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e6e1,#121212);--ink:light-dark(#111,#f2f2f2);--muted:light-dark(#555,#aaa);--line:light-dark(#cfcdc6,#2c2c2c);--gold:#FDB515;--blk:#000;--tile:#EEEEEE}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 SUSE,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;min-height:100%}
+.side h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.side h1 b{color:var(--gold);-webkit-text-stroke:0}
+.side p{margin:0 0 22px;color:var(--muted);max-width:44ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:420px}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
+.steps button:hover{border-color:var(--ink)}
+.steps button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.steps button.on{background:var(--blk);color:#fff;border-color:var(--blk)}
+.steps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--gold);color:#000}
+.steps small{display:block;color:inherit;opacity:.7;font-size:13px}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.phone{width:min(390px,calc(100vw - 32px));height:min(800px,calc(100svh - 40px));min-height:640px;background:#000;border-radius:48px;padding:12px;border:1px solid #333}
+.screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#fff;color:#111;display:flex;flex-direction:column}
+.status{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600;background:#000;color:#fff}
+.status i{font-style:normal;letter-spacing:1px}
+.hdr{background:#000;color:var(--gold);flex:none;text-align:center;position:relative;padding:8px 16px 18px}
+.hdr.big{padding:30px 16px 34px}
+.logo{font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1}
+.hdr.big .logo{font-size:54px}
+.hdr .who{font-size:15px;margin-top:6px}
+.hdr .login{position:absolute;right:16px;top:6px;font-size:14px}
+.hdr .back{all:unset;cursor:pointer;position:absolute;left:12px;top:6px;font-size:15px;padding:4px 6px;color:var(--gold)}
+.body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.body h2{font-size:20px;margin:2px 0 0;letter-spacing:-.01em}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff;margin:-16px -16px 0}
+.grid4 button{all:unset;cursor:pointer;background:var(--tile);padding:26px 10px;text-align:center;font-weight:600;font-size:17px}
+.grid4 button:hover,.grid4 button:focus-visible{background:#ddd}
+.grid4 button:active{background:var(--gold)}
+.welcome{text-align:center;font-size:26px;font-weight:700;margin-top:auto;padding:20px 0 30px}
+.card{border:1px solid #e2e2e2;border-radius:14px;padding:14px;background:#fff}
+.loc{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 10px;border:1px solid #e2e2e2;border-radius:14px;padding:14px}
+.loc:hover,.loc:focus-visible{border-color:#000}
+.loc b{font-size:17px}
+.loc .w{font-weight:800;font-size:22px;text-align:right;white-space:nowrap}
+.loc .s{color:#666;font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--tile);margin:2px 4px 0 0}
+.pill.open{background:#e3f4e6;color:#11622a}.pill.busy{background:#fff1cc;color:#7a5200}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid #ccc}
+.chip.on{background:#000;color:var(--gold);border-color:#000}
+.station{font-weight:700;font-size:13px;color:#666;margin-top:6px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.item .nm{font-weight:600}
+.item .pr{font-size:13px;color:#666;white-space:nowrap}
+.add{all:unset;cursor:pointer;grid-row:span 2;width:36px;height:36px;border-radius:50%;background:#000;color:var(--gold);display:grid;place-items:center;font-size:22px;font-weight:700}
+.add:disabled{background:#ddd;color:#999;cursor:not-allowed}
+.add.q{font-size:15px;background:var(--gold);color:#000}
+.out .nm,.out .pr{color:#aaa}
+.cta{all:unset;cursor:pointer;text-align:center;background:#000;color:var(--gold);font-weight:700;font-size:17px;padding:15px;border-radius:14px}
+.cta:hover{background:#222}.cta:focus-visible{outline:3px solid var(--gold)}
+.cta.alt{background:var(--tile);color:#000}
+.cta:disabled{opacity:.4;cursor:not-allowed}
+.bar{flex:none;padding:12px 16px 18px;border-top:1px solid #eee;background:#fff;display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:10px}
+.pay{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;border:2px solid #e2e2e2;border-radius:12px;padding:12px 14px;font-weight:600}
+.pay.on{border-color:#000}
+.track{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.track li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:18px;position:relative}
+.track li::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:#e2e2e2}
+.track li:last-child::before{display:none}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid #ccc;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.done .dot{background:#000;border-color:#000;color:var(--gold)}
+.now .dot{border-color:#000;background:var(--gold)}
+.track small{display:block;color:#666;font-size:13px}
+.lockerbig{background:#000;color:var(--gold);border-radius:18px;text-align:center;padding:18px}
+.lockerbig .n{font-size:64px;font-weight:800;line-height:1}
+.qr{width:150px;height:150px;margin:6px auto;display:block;background:#fff;padding:8px;border-radius:10px}
+.msg{border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px}
+.msg.ok{background:#e3f4e6;color:#11622a}.msg.bad{background:#fde8e6;color:#8f1d12}.msg.info{background:#fff1cc;color:#5c3e00}
+.toggle{display:flex;gap:10px;align-items:center;font-size:14px;color:#555}
+.toggle input{width:20px;height:20px;accent-color:#000}
+.stars{display:flex;gap:6px}
+.stars button{all:unset;cursor:pointer;font-size:34px;line-height:1;color:#ccc}
+.stars button.on{color:var(--gold)}
+textarea,select{font:16px SUSE,system-ui,sans-serif;border:1px solid #ccc;border-radius:12px;padding:12px;width:100%;background:#fff;color:#111}
+textarea{min-height:96px;resize:vertical}
+label.f{font-weight:600;font-size:14px;display:grid;gap:6px}
+.sso{border:1px solid #e2e2e2;border-radius:16px;padding:18px;display:grid;gap:12px;text-align:center}
+.sso .u{font-weight:800;font-size:20px}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid #eee;border-top-color:#000;margin:6px auto;animation:r 0.9s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);justify-items:center}.side{order:2;width:100%;max-width:440px}.side h1{font-size:34px}.phone{order:1}}
+@media(max-width:440px){.phone{border-radius:32px;padding:8px;height:auto;min-height:0}.screen{border-radius:26px;height:min(760px,calc(100svh - 40px));min-height:600px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="phone"><div class="screen" id="app"></div></div>
+</div>
+
+<script>
+{
+const LOCS=[
+ {id:"tg",name:"True Grit's",hours:"7:00 AM – 9:00 PM",wait:18,line:34,busy:true},
+ {id:"cf",name:"The Commons",hours:"10:30 AM – 8:00 PM",wait:9,line:12,busy:false}
+];
+const MENU=[
+ {st:"Grill",items:[["Cheeseburger",[],9.50],["Chicken Sandwich",["Halal"],9.25],["Fries",["Vegan","Gluten-free"],3.50]]},
+ {st:"Halal Station",items:[["Chicken Shawarma Bowl",["Halal","Gluten-free"],10.75],["Falafel Wrap",["Vegan","Halal"],8.95,true]]},
+ {st:"Salad Bar",items:[["Garden Salad",["Vegan","Gluten-free"],8.50],["Kosher Chicken & Rice",["Kosher","Gluten-free"],10.25]]}
+];
+const TAGS=["Vegan","Gluten-free","Halal","Kosher"];
+const PAST=[
+ {id:"#2041",date:"Dec 3",loc:"True Grit's",items:"Chicken Shawarma Bowl, Fries",total:"1 swipe",st:"Picked up"},
+ {id:"#1987",date:"Dec 1",loc:"The Commons",items:"Falafel Wrap",total:"$8.95",st:"Refunded (sold out)"}
+];
+const STEPS=[["login","Log in","UMBC account + Duo"],["home","Home screen","The four main options"],["locations","Pick a location","Hours, wait time, place in line"],["menu","Build an order","Filter by dietary needs"],["track","Track the order","Placed, preparing, ready"],["locker","Open the locker","Scan QR, 3 tries, staff override"],["history","Previous orders","Including an auto refund"],["feedback","Leave feedback","Staff get notified"]];
+
+let S={};
+const app=document.getElementById('app');
+const fresh=()=>({view:"login",sso:0,loc:LOCS[0],filters:[],cart:{},pay:"swipe",stage:0,orderNo:2107,locker:14,tries:0,failDemo:false,unlocked:false,staffCalled:false,rating:0,fbSent:false});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+n.toFixed(2);
+const allItems=()=>MENU.flatMap(m=>m.items.map(i=>({st:m.st,name:i[0],tags:i[1],price:i[2],out:!!i[3]})));
+const cartList=()=>allItems().filter(i=>S.cart[i.name]);
+const cartCount=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const cartTotal=()=>cartList().reduce((a,i)=>a+i.price*S.cart[i.name],0);
+let timer=null;
+
+const status=()=>``;
+const hdr=(title,back)=>`${status()}<div class="hdr"><button class="back" data-go="${back}" aria-label="Back">‹ Back</button><div class="logo">${title}</div></div>`;
+const bigHdr=()=>`${status()}<div class="hdr big"><div class="login">${S.view==="login"?"Login":"Sharks ▾"}</div><div class="logo">RetriEats</div><div class="who">Student</div></div>`;
+
+const V={
+login:()=>bigHdr()+`<div class="body"><div class="sso">${
+ S.sso===0?`<div class="u">Sign in with your UMBC account</div><button class="cta" data-act="duo">Log in with myUMBC</button>`:
+ S.sso===1?`<div class="u">Approve on Duo</div><div class="spin" aria-hidden="true"></div><div style="color:#666;font-size:14px">We sent a push to your phone for two-factor sign-in.</div><button class="cta" data-act="duo">Approve</button>`:''
+}</div></div>`,
+home:()=>bigHdr()+`<div class="body"><div class="grid4"><button data-go="locations">Place Order</button><button data-go="history">Previous Order</button><button data-go="locker">Locker Access</button><button data-go="feedback">Feedback</button></div>
+ ${S.stage>0&&!S.unlocked?`<button class="card" data-go="track" style="all:unset;cursor:pointer;border:2px solid #000;border-radius:14px;padding:14px"><b>Order ${S.orderNo}</b> · ${["","Placed","Preparing","Ready in locker "+S.locker][S.stage]} ›</button>`:''}
+ <div class="welcome">Welcome, Sharks</div></div>`,
+locations:()=>hdr("Place Order","home")+`<div class="body"><h2>Where are you eating?</h2>${LOCS.map(l=>`<button class="loc" data-loc="${l.id}"><b>${esc(l.name)}</b><span class="w">${l.wait} min</span><span class="s">Open ${esc(l.hours)}</span><span class="s" style="text-align:right">${l.line} in line</span></button>`).join('')}</div>`,
+menu:()=>{
+ const items=allItems().filter(i=>S.filters.every(f=>i.tags.includes(f)));
+ const groups=MENU.map(m=>({st:m.st,items:items.filter(i=>i.st===m.st)})).filter(g=>g.items.length);
+ return hdr(esc(S.loc.name),"locations")+`<div class="body"><div class="row"><h2>Today's menu</h2><span class="pill">${S.loc.wait} min wait</span></div>
+ <div class="chips">${TAGS.map(t=>`<button class="chip ${S.filters.includes(t)?'on':''}" data-tag="${t}">${t}</button>`).join('')}</div>
+ ${groups.length?groups.map(g=>`<div class="station">${esc(g.st)}</div>${g.items.map(i=>`<div class="item ${i.out?'out':''}"><span class="nm">${esc(i.name)}</span>${i.out?`<button class="add" disabled aria-label="Sold out">✕</button>`:`<button class="add ${S.cart[i.name]?'q':''}" data-add="${esc(i.name)}" aria-label="Add ${esc(i.name)}">${S.cart[i.name]?'×'+S.cart[i.name]:'+'}</button>`}<span class="pr">${i.out?'Sold out':money(i.price)}${i.tags.length?' · '+i.tags.join(', '):''}</span></div>`).join('')}`).join(''):`<div class="msg info">Nothing matches every filter you picked. Try removing one.</div>`}
+ </div><div class="bar"><button class="cta" data-go="checkout" ${cartCount()?'':'disabled'}>${cartCount()?`Review order (${cartCount()})`:'Add something to start'}</button></div>`;},
+checkout:()=>hdr("Checkout","menu")+`<div class="body"><h2>Your order</h2><div class="card">${cartList().map(i=>`<div class="row" style="padding:4px 0"><span>${S.cart[i.name]}× ${esc(i.name)}</span><span>${money(i.price*S.cart[i.name])}</span></div>`).join('')}<div class="row" style="border-top:1px solid #eee;margin-top:8px;padding-top:8px;font-weight:700"><span>Pickup</span><span>${esc(S.loc.name)} lockers</span></div></div>
+ <h2>Pay with</h2>
+ <button class="pay ${S.pay==='swipe'?'on':''}" data-pay="swipe"><span>Meal plan</span><span>${cartCount()} swipe${cartCount()>1?'s':''}</span></button>
+ <button class="pay ${S.pay==='card'?'on':''}" data-pay="card"><span>Card ending 4821</span><span>${money(cartTotal())}</span></button></div>
+ <div class="bar"><button class="cta" data-act="place">Place order</button></div>`,
+track:()=>{
+ if(!S.stage) return hdr("Your Order","home")+`<div class="body"><div class="msg info">No active order yet.</div><button class="cta" data-go="locations">Place an order</button></div>`;
+ const st=[["Order placed","Sent to the kitchen"],["Preparing","Staff are making your food"],["Ready for pickup","Your food is in a locker"]];
+ return hdr("Order "+S.orderNo,"home")+`<div class="body"><h2>${S.stage<3?'Your food is on the way':'Your food is ready'}</h2>
+ <ol class="track">${st.map((x,i)=>`<li class="${S.stage>i+1||S.stage===3?'done':S.stage===i+1?'now':''}"><span class="dot">${S.stage>i+1||S.stage===3?'✓':i+1}</span><span><b>${x[0]}</b><small>${S.stage>=i+1?x[1]:'Waiting'}</small></span></li>`).join('')}</ol>
+ ${S.stage===3?`<div class="lockerbig"><div>Locker</div><div class="n">${S.locker}</div></div><button class="cta" data-go="locker">Open my locker</button>`:''}</div>`;},
+locker:()=>{
+ if(S.stage<3) return hdr("Locker Access","home")+`<div class="body"><div class="msg info">No order is waiting in a locker. Once your food is ready, you'll open your locker here.</div><button class="cta" data-act="demoReady">Show a ready order</button></div>`;
+ return hdr("Locker Access","home")+`<div class="body"><div class="lockerbig"><div>Locker</div><div class="n">${S.locker}</div><div>Order ${S.orderNo} · ${esc(S.loc.name)}</div></div>
+ ${S.unlocked?`<div class="msg ok">Locker ${S.locker} is open. </div><button class="cta alt" data-act="newOrder">Done</button>`:
+ S.tries>=3?`<div class="msg bad">Scan failed 3 times. Staff have been notified.</div><div class="msg info">A staff member will check your ID and open it.</div><button class="cta" data-act="override">Staff override</button>`:
+ `${qr()}<div style="text-align:center;color:#555;font-size:14px">Scan the QR code on locker ${S.locker}. Tries left: <b>${3-S.tries}</b></div>
+ ${S.tries?`<div class="msg bad">Scan didn't match your account.</div>`:''}
+ <button class="cta" data-act="scan">Scan QR code</button>
+ <label class="toggle"><input type="checkbox" id="failDemo" ${S.failDemo?'checked':''}> Test a failed scan</label>`}</div>`;},
+history:()=>hdr("Previous Orders","home")+`<div class="body">${S.stage?`<div class="card" style="border-color:#000"><div class="row"><b>${S.orderNo} · Today</b><span>${S.unlocked?'Picked up':'In progress'}</span></div><div style="color:#666;font-size:14px">${esc(S.loc.name)} · ${cartList().map(i=>esc(i.name)).join(', ')}</div></div>`:''}
+ ${PAST.map(o=>`<div class="card"><div class="row"><b>${o.id} · ${o.date}</b><span>${o.total}</span></div><div style="color:#666;font-size:14px">${esc(o.loc)} · ${esc(o.items)}</div><span class="pill ${o.st.startsWith('Refunded')?'busy':'open'}">${esc(o.st)}</span></div>`).join('')}</div>`,
+feedback:()=>hdr("Feedback","home")+(S.fbSent?`<div class="body"><div class="msg ok">Thanks! Your feedback was sent to dining staff.</div><button class="cta alt" data-act="fbAgain">Send more feedback</button></div>`:
+ `<form class="body" id="fb"><h2>How was it?</h2><label class="f">Location<select id="fbLoc">${LOCS.map(l=>`<option>${esc(l.name)}</option>`).join('')}</select></label>
+ <label class="f">Type<select id="fbType"><option>Food</option><option>Service</option><option>App problem</option></select></label>
+ <div class="f" style="font-weight:600;font-size:14px">Rating<div class="stars">${[1,2,3,4,5].map(n=>`<button type="button" class="${S.rating>=n?'on':''}" data-star="${n}" aria-label="${n} stars">★</button>`).join('')}</div></div>
+ <label class="f">Comments<textarea id="fbText" placeholder="Tell us what you think"></textarea></label>
+ <button class="cta" type="submit">Send feedback</button></form>`)
+};
+
+function qr(){let s=7,c='';const fp=(a,b)=>a===0||a===6||b===0||b===6||(a>=2&&a<=4&&b>=2&&b<=4);for(let y=0;y<21;y++)for(let x=0;x<21;x++){s=s*16807%2147483647;let on;if(x<7&&y<7)on=fp(x,y);else if(x>13&&y<7)on=fp(x-14,y);else if(x<7&&y>13)on=fp(x,y-14);else if(x<8&&y<8||x>12&&y<8||x<8&&y>12)on=false;else on=s%2;if(on)c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;}return `<svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="Locker QR code">${c}</svg>`;}
+
+function startTracking(){clearInterval(timer);timer=setInterval(()=>{if(S.stage<3){S.stage++;render();}else clearInterval(timer);},2600);}
+
+function go(v){S.view=v;render();}
+function jump(v){
+ clearInterval(timer);
+ if(v==="login"){S=fresh();}
+ else{ if(S.view==="login")S.sso=2;
+  if(["track","locker"].includes(v)&&!S.stage){S.cart={"Chicken Shawarma Bowl":1,"Seasoned Fries":1};S.stage=v==="locker"?3:1;}
+  if(v==="track"&&S.stage<3)startTracking();
+  if(v==="menu"&&!S.loc)S.loc=LOCS[0];}
+ go(v);
+}
+function render(){
+ app.innerHTML=V[S.view]();
+ const map={checkout:"menu"};const cur=map[S.view]||S.view;
+ const stepsEl=document.getElementById('steps');if(stepsEl)stepsEl.innerHTML=STEPS.map((s,i)=>`<li><button class="${s[0]===cur?'on':''}" data-jump="${s[0]}"><span class="n">${i+1}</span><span>${s[1]}<small>${s[2]}</small></span></button></li>`).join('')+`<li><button data-jump="login"><span class="n">↺</span><span>Restart demo<small>Clears the order</small></span></button></li>`;
+ const b=app.querySelector('.body');if(b)b.scrollTop=0;
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,input');if(!t)return;
+ const d=t.dataset;
+ if(d.jump){jump(d.jump);return;}
+ if(!app.contains(t))return;
+ if(d.go){if(d.go==="track"&&S.stage<3)startTracking();go(d.go);}
+ else if(d.loc){S.loc=LOCS.find(l=>l.id===d.loc);go("menu");}
+ else if(d.tag){S.filters=S.filters.includes(d.tag)?S.filters.filter(x=>x!==d.tag):[...S.filters,d.tag];render();}
+ else if(d.add){S.cart[d.add]=((S.cart[d.add]||0)+1)%4;if(!S.cart[d.add])delete S.cart[d.add];render();}
+ else if(d.pay){S.pay=d.pay;render();}
+ else if(d.star){S.rating=+d.star;render();}
+ else if(t.id==="failDemo"){S.failDemo=t.checked;}
+ else if(d.act){
+  const a=d.act;
+  if(a==="sso"){S.sso=1;render();}
+  else if(a==="duo"){S.sso=2;go("home");}
+  else if(a==="place"){S.stage=1;S.unlocked=false;S.tries=0;go("track");startTracking();}
+  else if(a==="scan"){if(S.failDemo){S.tries++;}else{S.unlocked=true;}render();}
+  else if(a==="override"){S.unlocked=true;render();}
+  else if(a==="demoReady"){S.cart={"Chicken Shawarma Bowl":1,"Seasoned Fries":1};S.stage=3;render();}
+  else if(a==="newOrder"){go("home");}
+  else if(a==="fbAgain"){S.fbSent=false;S.rating=0;render();}
+ }
+});
+document.addEventListener('submit',e=>{if(e.target.id==="fb"){e.preventDefault();S.fbSent=true;render();}});
+
+S=fresh();render();
+}
+</script>
+</body>
+</html>
